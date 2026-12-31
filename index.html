@@ -32,7 +32,7 @@ html,body{margin:0;height:100%;background:#f8e3db;overflow:hidden;position:fixed
 <div id="insets"></div>
 <div id="load"><img src="icon-192.png" alt=""><h1>Moki Café</h1><div id="bar"><div id="fill"></div></div><div id="msg"></div><button id="play"></button><div id="tip"></div></div>
 <script>
-const V='6d7458a316', PARTS=[["datos/00-3800bb3cb694.bin", 20971520], ["datos/01-55d4b5822a65.bin", 20971520], ["datos/02-e8440c6cf241.bin", 20971520], ["datos/03-187344fbaac0.bin", 20971520], ["datos/04-6345e972ce63.bin", 20971520], ["datos/05-f21de8a2d23a.bin", 20971520], ["datos/06-f785dbd95597.bin", 10107848]], SIZE=135936968, WASM=32012415;
+const V='3c1a722cfb', PARTS=[["datos/00-28ed16e9588a.bin", 20971520], ["datos/01-55d4b5822a65.bin", 20971520], ["datos/02-e8440c6cf241.bin", 20971520], ["datos/03-187344fbaac0.bin", 20971520], ["datos/04-6345e972ce63.bin", 20971520], ["datos/05-57147bb3c9fe.bin", 20971520], ["datos/06-309afc375adb.bin", 11616236]], SIZE=137445356, WASM=32012415;
 const es=(navigator.language||'es').toLowerCase().startsWith('es');
 const T=es?{load:'Preparando la cafetería…',first:'La primera vez tarda un poco. Mejor con wifi.',play:'Jugar',ios:'Para tenerlo como aplicación: Compartir → Añadir a pantalla de inicio',err:'No se ha podido cargar. Comprueba la conexión y vuelve a abrirlo.',retry:'Reintentar'}
           :{load:'Getting the café ready…',first:'The first time takes a while. Wi-Fi is best.',play:'Play',ios:'To install it: Share → Add to Home Screen',err:'It could not load. Check your connection and open it again.',retry:'Try again'};
@@ -44,7 +44,7 @@ if(dpr>2){try{Object.defineProperty(window,'devicePixelRatio',{get:()=>2,configu
 window.mokiInsets=()=>{const s=getComputedStyle($('insets')),w=innerWidth||1,h=innerHeight||1,p=v=>parseFloat(v)||0;return [p(s.paddingTop)/h,p(s.paddingRight)/w,p(s.paddingBottom)/h,p(s.paddingLeft)/w].join(',')};
 for(const n of ['gesturestart','dblclick','contextmenu'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
 const script=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error(src));document.head.appendChild(s)});
-async function store(){try{for(const k of await caches.keys())if(k.startsWith('moki-')&&k!=='moki-'+V)await caches.delete(k);return await caches.open('moki-'+V)}catch(e){return null}}
+async function store(){try{for(const k of await caches.keys())if((k.startsWith('moki-cafe-')||/^moki-[0-9a-f]{10}$/.test(k))&&k!=='moki-cafe-'+V)await caches.delete(k);return await caches.open('moki-cafe-'+V)}catch(e){return null}}
 async function part(cache,i,into,at,tick){
   const url=PARTS[i][0];
   for(let n=0;;n++){
